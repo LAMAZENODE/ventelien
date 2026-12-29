@@ -1,7 +1,7 @@
 import streamlit as st
 import json 
 import os
-import uuid
+import uuid 
 # ===================================== 
 # GESTION DES ANNONCES
 # =====================================
@@ -142,7 +142,7 @@ if mode == "🛍️ Je souhaite vendre":
             sauvegarder_annonces(annonces)
 
             st.success("Votre annonce a été publiée avec succès !")
-            st.rerun()
+            
 
         else:
             st.warning("Veuillez remplir le titre, la description et la ville.")
