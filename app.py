@@ -6,7 +6,7 @@ import uuid
 # GESTION DES ANNONCES
 # =====================================
 
-FICHIER_ANNONCES = "annonces.json"
+FICHIER_ANNONCES = "annonces.json" 
 
 def charger_annonces():
 
@@ -75,17 +75,10 @@ h1, h2, h3 {
 
 col1, col2 = st.columns([3, 1])
 
+
 with col1:
     st.title("🤝 VenteLien")
-    st.caption(
-        "Les vendeurs et les clients se rencontrent."
-    )
-
-with col2:
-    st.button(
-        "➕ Publier une annonce",
-        disabled=True
-    )
+    st.caption("Les vendeurs et les clients se rencontrent.")
 
 st.divider()
 
@@ -96,33 +89,56 @@ st.write(
     "proposés partout en France."
 )
 
-recherche = st.text_input(
-    "🔍 Rechercher",
-    placeholder="Que recherchez-vous ?"
-)
-
-categories = [
-    "Toutes les catégories",
-    "Mode",
-    "Maison",
-    "Électronique",
-    "Services",
-    "Automobile",
-    "Immobilier",
-    "Autres"
-]
-
-categorie = st.selectbox(
-    "Choisissez une catégorie",
-    categories
+mode = st.radio(
+    "Que souhaitez-vous faire ?",
+    [
+        "🔎 Je cherche un produit",
+        "🛍️ Je souhaite vendre"
+    ],
+    horizontal=True
 )
 
 st.divider()
+
 # =====================================
-# PUBLICATION D'UNE ANNONCE
+# ESPACE CLIENT
 # =====================================
 
-with st.expander("➕ Publier une annonce"):
+recherche = ""
+categorie = "Toutes les catégories"
+
+if mode == "🔎 Je cherche un produit":
+
+    st.subheader("🔎 Rechercher un produit")
+
+    recherche = st.text_input(
+        "Que recherchez-vous ?",
+        placeholder="Exemple : sac à main, chaussures..."
+    )
+
+    categories = [
+        "Toutes les catégories",
+        "Mode",
+        "Maison",
+        "Électronique",
+        "Services",
+        "Automobile",
+        "Immobilier",
+        "Autres"
+    ]
+
+    categorie = st.selectbox(
+        "Choisissez une catégorie",
+        categories
+    )
+
+# =====================================
+# ESPACE VENDEUR
+# =====================================
+
+else:
+
+    st.subheader("🛍️ Publier une annonce")
 
     with st.form("form_publication"):
 
@@ -150,10 +166,11 @@ with st.expander("➕ Publier une annonce"):
         ville = st.text_input("Ville")
 
         description = st.text_area("Description")
+
         photo = st.file_uploader(
-             "📸 Ajouter une photo du produit",
-              type=["jpg", "jpeg", "png", "webp"]
-)
+            "📸 Ajouter une photo du produit",
+            type=["jpg", "jpeg", "png", "webp"]
+        )
 
         email = st.text_input("Votre adresse email")
 
@@ -162,45 +179,47 @@ with st.expander("➕ Publier une annonce"):
         )
 
         if publier:
-            photo_path = None
-
-        if photo is not None:
-
-           os.makedirs("images", exist_ok=True)
-
-           extension = os.path.splitext(photo.name)[1]
-
-           nom_photo = f"{uuid.uuid4().hex}{extension}"
-
-           photo_path = os.path.join("images", nom_photo)
-
-           with open(photo_path, "wb") as fichier:
-            fichier.write(photo.getvalue())
 
             if nom and ville and description and email:
 
+                photo_path = None
+
+                if photo is not None:
+
+                    os.makedirs("images", exist_ok=True)
+
+                    extension = os.path.splitext(photo.name)[1]
+
+                    nom_photo = f"{uuid.uuid4().hex}{extension}"
+
+                    photo_path = os.path.join("images", nom_photo)
+
+                    with open(photo_path, "wb") as fichier:
+                        fichier.write(photo.getvalue())
+
                 nouvelles_annonces = charger_annonces()
 
-            nouvelles_annonces.append({
-                "nom": nom,
-                "prix": prix,
-                "ville": ville,
-                "categorie": categorie_annonce,
-                "description": description,
-                "email": email,
-                "emoji": "🛍️",
-                "photo": photo_path
-})
+                nouvelles_annonces.append({
+                    "nom": nom,
+                    "prix": prix,
+                    "ville": ville,
+                    "categorie": categorie_annonce,
+                    "description": description,
+                    "email": email,
+                    "emoji": "🛍️",
+                    "photo": photo_path
+                })
 
-            sauvegarder_annonces(nouvelles_annonces)
+                sauvegarder_annonces(nouvelles_annonces)
 
-            st.success("Votre annonce a été enregistrée !")
+                st.success("Votre annonce a été enregistrée !")
 
-            st.rerun()
+                st.rerun()
 
-        else:
+            else:
 
                 st.error("Veuillez remplir tous les champs.")
+
 
 annonces = charger_annonces() + [
     {
