@@ -96,3 +96,33 @@ mode = st.radio(
     ],
     horizontal=True
 )
+if mode == "🛍️ Je souhaite vendre":
+
+    st.subheader("🛍️ Publier une annonce")
+
+    with st.form("formulaire_annonce"):
+
+        titre = st.text_input("Nom du produit ou service")
+
+        description = st.text_area("Description")
+
+        prix = st.number_input(
+            "Prix (€)",
+            min_value=0.0,
+            step=1.0
+        )
+
+        ville = st.text_input("Ville")
+
+        photo = st.file_uploader(
+            "Photo du produit",
+            type=["jpg", "jpeg", "png"]
+        )
+
+        publier = st.form_submit_button("Publier mon annonce")
+
+        if publier:
+            if titre and description and ville:
+                st.success("Votre annonce est prête à être publiée !")
+            else:
+                st.warning("Veuillez remplir les champs obligatoires.")
