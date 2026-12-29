@@ -10,7 +10,7 @@ FICHIER_ANNONCES = "annonces.json"
 
 def charger_annonces():
 
-    if os.path.exists(FICHIER_ANNONCES):
+    if os.path.exists(FICHIER_ANNONCES): 
 
         try:
             with open(FICHIER_ANNONCES, "r", encoding="utf-8") as fichier:
