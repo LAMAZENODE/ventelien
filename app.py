@@ -1,5 +1,5 @@
 import streamlit as st
-import json
+import json 
 import os
 import uuid
 # =====================================
@@ -120,9 +120,32 @@ if mode == "🛍️ Je souhaite vendre":
         )
 
         publier = st.form_submit_button("Publier mon annonce")
+if publier:
+    if titre and description and ville:
 
-        if publier:
-            if titre and description and ville:
-                st.success("Votre annonce est prête à être publiée !")
-            else:
-                st.warning("Veuillez remplir les champs obligatoires.")
+        annonces = charger_annonces()
+
+        nouvelle_annonce = {
+            "titre": titre,
+            "description": description,
+            "prix": prix,
+            "ville": ville,
+            "photo": None
+        }
+
+        if photo is not None:
+            nouvelle_annonce["photo"] = photo.getvalue().hex()
+
+        annonces.append(nouvelle_annonce)
+
+        sauvegarder_annonces(annonces)
+
+        st.success("Votre annonce a été publiée avec succès !")
+
+        st.rerun()
+
+    else:
+        st.warning(
+            "Veuillez remplir le titre, la description et la ville."
+        )
+       
