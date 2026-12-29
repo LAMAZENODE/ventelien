@@ -1,6 +1,6 @@
 import streamlit as st
 import json 
-import os
+import os 
 import uuid 
 # ===================================== 
 # GESTION DES ANNONCES
@@ -146,3 +146,31 @@ if mode == "🛍️ Je souhaite vendre":
 
         else:
             st.warning("Veuillez remplir le titre, la description et la ville.")
+         # AFFICHAGE DES DERNIÈRES ANNONCES
+
+st.divider()
+
+st.subheader("🛍️ Dernières annonces")
+
+annonces = charger_annonces()
+
+if annonces:
+    for annonce in reversed(annonces):
+
+        col1, col2 = st.columns([1, 2])
+
+        with col1:
+            if annonce.get("photo"):
+                image_bytes = bytes.fromhex(annonce["photo"])
+                st.image(image_bytes, use_container_width=True)
+
+        with col2:
+            st.markdown(f"### {annonce['titre']}")
+            st.write(annonce["description"])
+            st.write(f"💶 Prix : {annonce['prix']} €")
+            st.write(f"📍 Ville : {annonce['ville']}")
+
+        st.divider()
+
+else:
+    st.info("Aucune annonce trouvée.")
