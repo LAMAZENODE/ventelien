@@ -5,7 +5,7 @@ import uuid
 # ===================================== 
 # GESTION DES ANNONCES
 # =====================================
-
+ 
 FICHIER_ANNONCES = "annonces.json" 
 
 def charger_annonces():
@@ -100,53 +100,49 @@ if mode == "🛍️ Je souhaite vendre":
 
     st.subheader("🛍️ Publier une annonce")
 
-with st.form("formulaire_annonce"):
+    with st.form("formulaire_annonce"):
 
-    titre = st.text_input("Nom du produit ou service")
+        titre = st.text_input("Nom du produit ou service")
 
-    description = st.text_area("Description")
+        description = st.text_area("Description")
 
-    prix = st.number_input(
-        "Prix (€)",
-        min_value=0.0,
-        step=1.0
-    )
-
-    ville = st.text_input("Ville")
-
-    photo = st.file_uploader(
-        "Photo du produit",
-        type=["jpg", "jpeg", "png"]
-    )
-
-    publier = st.form_submit_button("Publier mon annonce")
-
-
-if publier:
-    if titre and description and ville:
-
-        annonces = charger_annonces()
-
-        nouvelle_annonce = {
-            "titre": titre,
-            "description": description,
-            "prix": prix,
-            "ville": ville,
-            "photo": None
-        }
-
-        if photo is not None:
-            nouvelle_annonce["photo"] = photo.getvalue().hex()
-
-        annonces.append(nouvelle_annonce)
-
-        sauvegarder_annonces(annonces)
-
-        st.success("Votre annonce a été publiée avec succès !")
-
-        st.rerun()
-
-    else:
-        st.warning(
-            "Veuillez remplir le titre, la description et la ville."
+        prix = st.number_input(
+            "Prix (€)",
+            min_value=0.0,
+            step=1.0
         )
+
+        ville = st.text_input("Ville")
+
+        photo = st.file_uploader(
+            "Photo du produit",
+            type=["jpg", "jpeg", "png"]
+        )
+
+        publier = st.form_submit_button("Publier mon annonce")
+
+
+    if publier:
+        if titre and description and ville:
+
+            annonces = charger_annonces()
+
+            nouvelle_annonce = {
+                "titre": titre,
+                "description": description,
+                "prix": prix,
+                "ville": ville,
+                "photo": None
+            }
+
+            if photo is not None:
+                nouvelle_annonce["photo"] = photo.getvalue().hex()
+
+            annonces.append(nouvelle_annonce)
+            sauvegarder_annonces(annonces)
+
+            st.success("Votre annonce a été publiée avec succès !")
+            st.rerun()
+
+        else:
+            st.warning("Veuillez remplir le titre, la description et la ville.")
