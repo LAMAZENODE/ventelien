@@ -185,8 +185,8 @@ if mode == "🛍️ Je souhaite vendre":
                 "Veuillez remplir le titre, la description et la ville."
             )
          
-      if "annonce_selectionnee" not in st.session_state:
-          st.session_state["annonce_selectionnee"] = None
+        if "annonce_selectionnee" not in st.session_state:
+            st.session_state["annonce_selectionnee"] = None
 
     
          # AFFICHAGE DES DERNIÈRES ANNONCES
