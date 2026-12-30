@@ -262,7 +262,7 @@ try:
                  else:
                     image_defaut = "https://placehold.co/600x400?text=Photo+non+disponible"
 
-                   st.image(image_defaut, use_container_width=True)
+                 st.image(image_defaut, use_container_width=True)
 
             with col2:
             st.markdown(f"### {annonce['titre']}")
