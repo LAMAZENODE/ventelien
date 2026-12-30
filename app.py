@@ -1,6 +1,6 @@
 import streamlit as st
 from supabase import create_client 
- 
+  
 supabase = create_client(  
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"] 
@@ -226,6 +226,7 @@ try:
 
                  if photo:
                      st.image(photo, use_container_width=True)
+                     image_defaut = None
                  else:
                      titre = annonce.get("titre", "").lower()
 
@@ -261,8 +262,8 @@ try:
                     image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
                  else:
                      image_defaut = "https://placehold.co/600x400?text=Photo+non+disponible"
-
-                 st.image(image_defaut, use_container_width=True)
+                 if not photo: 
+                     st.image(image_defaut, use_container_width=True)
 
             with col2:
                   st.markdown(f"### {annonce['titre']}")
