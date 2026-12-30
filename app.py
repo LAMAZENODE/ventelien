@@ -1,7 +1,7 @@
 import streamlit as st
 from supabase import create_client
 
-supabase = create_client(
+supabase = create_client( 
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
 )
@@ -127,31 +127,46 @@ if mode == "🛍️ Je souhaite vendre":
 
         publier = st.form_submit_button("Publier mon annonce")
 
+if publier:
+    if titre and description and ville:
 
-    if publier:
-        if titre and description and ville:
-
-            annonces = charger_annonces()
-
+        try:
             nouvelle_annonce = {
                 "titre": titre,
                 "description": description,
                 "prix": prix,
                 "ville": ville,
-                "photo": None
+                "photo_url": None
             }
 
             if photo is not None:
-                nouvelle_annonce["photo"] = photo.getvalue().hex()
+                nom_photo = f"{__import__('uuid').uuid4()}.{photo.name.split('.')[-1]}"
 
-            annonces.append(nouvelle_annonce)
-            sauvegarder_annonces(annonces)
+                resultat = supabase.storage.from_(
+                    "photos-annonces"
+                ).upload(
+                    nom_photo,
+                    photo.getvalue(),
+                    {"content-type": photo.type}
+                )
+
+                nouvelle_annonce["photo_url"] = supabase.storage.from_(
+                    "photos-annonces"
+                ).get_public_url(nom_photo)
+
+            supabase.table("annonces").insert(
+                nouvelle_annonce
+            ).execute()
 
             st.success("Votre annonce a été publiée avec succès !")
-            
+            st.rerun()
 
-        else:
-            st.warning("Veuillez remplir le titre, la description et la ville.")
+        except Exception as e:
+            st.error(f"Erreur lors de la publication : {e}")
+
+    else:
+        st.warning("Veuillez remplir le titre, la description et la ville.")
+    
          # AFFICHAGE DES DERNIÈRES ANNONCES
 
 st.divider()
