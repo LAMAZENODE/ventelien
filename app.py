@@ -6,7 +6,7 @@ supabase = create_client(
     st.secrets["SUPABASE_KEY"]
 )     
 import json      
-import os    
+import os     
 import uuid 
 # ===================================== 
 # GESTION DES ANNONCES 
@@ -276,7 +276,10 @@ try:
         st.divider()
  
     # Fiche détaillée affichée une seule fois, après toutes les annonces
-    if st.session_state.get("annonce_selectionnee") is not None:
+    if (
+    "annonce_selectionnee" in st.session_state
+    and st.session_state["annonce_selectionnee"] is not None
+     ):
 
         resultat_detail = supabase.table("annonces") \
             .select("*") \
