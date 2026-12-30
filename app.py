@@ -4,7 +4,7 @@ from supabase import create_client
 supabase = create_client(  
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"] 
-)     
+)       
 import json      
 import os     
 import uuid 
@@ -297,8 +297,11 @@ try:
             st.session_state["annonce_selectionnee"] = None
             st.rerun()
 
-    else:
-        if recherche and not annonces:
+  if not annonces and not recherche:
+    st.info("Aucune annonce disponible pour le moment.")
+
+ elif not annonces and recherche:
+    st.warning(f"Aucun produit trouvé pour : {recherche}") 
             st.warning(f"Aucun produit trouvé pour : {recherche}")
 
         elif recherche:
