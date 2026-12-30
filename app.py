@@ -4,7 +4,7 @@ from supabase import create_client
 supabase = create_client(  
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
-)    
+)     
 import json      
 import os    
 import uuid 
@@ -276,7 +276,7 @@ try:
         st.divider()
  
     # Fiche détaillée affichée une seule fois, après toutes les annonces
-    if st.session_state.get("annonce_selectionnee"):
+    if st.session_state.get("annonce_selectionnee") is not None:
 
         resultat_detail = supabase.table("annonces") \
             .select("*") \
