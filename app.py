@@ -265,9 +265,9 @@ try:
                  st.image(image_defaut, use_container_width=True)
 
             with col2:
-            st.markdown(f"### {annonce['titre']}")
-            st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
-            st.write(f"📍 Ville : {annonce.get('ville', '')}")
+                  st.markdown(f"### {annonce['titre']}")
+                  st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
+                  st.write(f"📍 Ville : {annonce.get('ville', '')}")
 
             if st.button("👁️ Voir l'annonce", key=f"voir_{annonce['id']}"):
                 st.session_state["annonce_selectionnee"] = annonce["id"]
