@@ -295,11 +295,11 @@ try:
         if st.button("✖️ Fermer la fiche", key="fermer_fiche"):
             del st.session_state["annonce_selectionnee"]
             st.rerun()
-else:
-    if recherche:
-        st.warning(f"Aucun produit trouvé pour : {recherche}")
-    else:
-        st.info("Aucune annonce disponible pour le moment.")
+    else:  
+        if recherche:
+            st.warning(f"Aucun produit trouvé pour : {recherche}")
+        else:
+            st.info("Aucune annonce disponible pour le moment.")
 
-except Exception as e:
-    st.error(f"Erreur de chargement des annonces : {e}")
+   except Exception as e:
+       st.error(f"Erreur de chargement des annonces : {e}")
