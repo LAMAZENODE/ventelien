@@ -226,8 +226,8 @@ try:
 
                  if photo:
                      st.image(photo, use_container_width=True)
-                else:
-                    titre = annonce.get("titre", "").lower()
+                 else:
+                     titre = annonce.get("titre", "").lower()
 
                 if "vélo" in titre or "velo" in titre:
                     image_defaut = "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600"
