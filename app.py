@@ -4,7 +4,7 @@ from supabase import create_client
 supabase = create_client( 
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
-)  
+)   
 import json   
 import os   
 import uuid 
@@ -269,6 +269,16 @@ try:
                 st.write(annonce.get("description", ""))
                 st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
                 st.write(f"📍 Ville : {annonce.get('ville', '')}")
+                if st.button(
+                    "🗑️ Supprimer l'annonce",
+                    key=f"supprimer_{annonce['id']}"
+                ):
+                    supabase.table("annonces") \
+                        .delete() \
+                        .eq("id", annonce["id"]) \
+                        .execute()
+
+                    st.rerun() 
 
             st.divider()
 
