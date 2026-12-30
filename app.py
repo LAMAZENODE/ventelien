@@ -5,7 +5,7 @@ supabase = create_client(
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
 )   
-import json   
+import json    
 import os   
 import uuid 
 # ===================================== 
@@ -102,6 +102,14 @@ mode = st.radio(
     ],
     horizontal=True
 )
+recherche = ""
+
+if mode == "🔎 Je cherche un produit":
+
+    recherche = st.text_input(
+        "Quel produit recherchez-vous ?",
+        placeholder="Exemple : vélo, robe, ordinateur..."
+    )
 
 if mode == "🛍️ Je souhaite vendre":
 
