@@ -294,7 +294,7 @@ try:
 
             st.divider()
 
-  else:
+else:
     if recherche:
         st.warning(f"Aucun produit trouvé pour : {recherche}")
     else:
