@@ -10,7 +10,7 @@ import os
 import uuid 
 # ===================================== 
 # GESTION DES ANNONCES 
-# =====================================
+# ===================================== 
  
 FICHIER_ANNONCES = "annonces.json" 
  
@@ -299,6 +299,27 @@ try:
                     st.session_state["annonce_selectionnee"] = annonce["id"]
 
             st.divider()
+         
+            if st.session_state.get("annonce_selectionnee"):
+
+                resultat_detail = supabase.table("annonces") \
+                    .select("*") \
+                    .eq("id", st.session_state["annonce_selectionnee"]) \
+                    .execute()
+
+                if resultat_detail.data:
+                    annonce_detail = resultat_detail.data[0]
+
+                    st.subheader("📦 Détails de l'annonce")
+                    st.markdown(f"### {annonce_detail.get('titre', '')}")
+                    st.write(annonce_detail.get("description", ""))
+                    st.write(f"💶 Prix : {annonce_detail.get('prix', 0)} €")
+                    st.write(f"📍 Ville : {annonce_detail.get('ville', '')}")
+
+                if st.button("✖️ Fermer la fiche"):
+                    del st.session_state["annonce_selectionnee"]
+                    st.rerun()
+
 
     else:
         if recherche:
