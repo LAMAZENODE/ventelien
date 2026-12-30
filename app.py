@@ -5,7 +5,7 @@ supabase = create_client(
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
 )    
-import json     
+import json      
 import os   
 import uuid 
 # ===================================== 
@@ -294,8 +294,10 @@ try:
 
             st.divider()
 
+  else:
+    if recherche:
+        st.warning(f"Aucun produit trouvé pour : {recherche}")
     else:
-        st.info("Aucune annonce trouvée.")
-
+        st.info("Aucune annonce disponible pour le moment.") 
 except Exception as e:
     st.error(f"Erreur de chargement des annonces : {e}")
