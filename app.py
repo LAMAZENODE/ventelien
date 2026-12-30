@@ -229,7 +229,7 @@ try:
                  else:
                      titre = annonce.get("titre", "").lower()
 
-                if "vélo" in titre or "velo" in titre:
+                 if "vélo" in titre or "velo" in titre:
                     image_defaut = "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600"
                 elif "voiture" in titre:
                     image_defaut = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"
