@@ -1,6 +1,6 @@
 import streamlit as st
 from supabase import create_client 
-
+ 
 supabase = create_client(  
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
@@ -205,9 +205,11 @@ try:
         annonces = [
             annonce for annonce in annonces
             if recherche.lower() in (
-                (annonce.get("titre") or "")
-                + " "
-                + (annonce.get("description") or "")
+               (annonce.get("titre") or "")
+               + " "
+              + (annonce.get("description") or "")
+              + " "
+             + (annonce.get("ville") or "")
             ).lower()
         ]
     if annonces:
