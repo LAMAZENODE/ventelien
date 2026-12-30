@@ -1,5 +1,5 @@
 import streamlit as st
-from supabase import create_client
+from supabase import create_client 
 
 supabase = create_client( 
     st.secrets["SUPABASE_URL"],
@@ -102,6 +102,7 @@ mode = st.radio(
     ],
     horizontal=True
 )
+
 if mode == "🛍️ Je souhaite vendre":
 
     st.subheader("🛍️ Publier une annonce")
@@ -109,7 +110,6 @@ if mode == "🛍️ Je souhaite vendre":
     with st.form("formulaire_annonce"):
 
         titre = st.text_input("Nom du produit ou service")
-
         description = st.text_area("Description")
 
         prix = st.number_input(
@@ -126,45 +126,55 @@ if mode == "🛍️ Je souhaite vendre":
         )
 
         publier = st.form_submit_button("Publier mon annonce")
-if publier:
-    if titre and description and ville:
 
-        try:
-            nouvelle_annonce = {
-                "titre": titre,
-                "description": description,
-                "prix": prix,
-                "ville": ville,
-                "photo_url": None
-            }
+    if publier:
+        if titre and description and ville:
 
-            if photo is not None:
-                nom_photo = f"{__import__('uuid').uuid4()}.{photo.name.split('.')[-1]}"
+            try:
+                nouvelle_annonce = {
+                    "titre": titre,
+                    "description": description,
+                    "prix": prix,
+                    "ville": ville,
+                    "photo_url": None
+                }
 
-                resultat = supabase.storage.from_(
-                    "photos-annonces"
-                ).upload(
-                    nom_photo,
-                    photo.getvalue(),
-                    {"content-type": photo.type}
-                )
+                if photo is not None:
+                    import uuid
 
-                nouvelle_annonce["photo_url"] = supabase.storage.from_(
-                    "photos-annonces"
-                ).get_public_url(nom_photo)
+                    nom_photo = (
+                        f"{uuid.uuid4()}.{photo.name.split('.')[-1]}"
+                    )
 
-            supabase.table("annonces").insert(
-                nouvelle_annonce
-            ).execute()
+                    supabase.storage.from_(
+                        "photos-annonces"
+                    ).upload(
+                        nom_photo,
+                        photo.getvalue(),
+                        {"content-type": photo.type}
+                    )
 
-            st.success("Votre annonce a été publiée avec succès !")
-            st.rerun()
+                    nouvelle_annonce["photo_url"] = (
+                        supabase.storage.from_(
+                            "photos-annonces"
+                        ).get_public_url(nom_photo)
+                    )
 
-        except Exception as e:
-            st.error(f"Erreur lors de la publication : {e}")
+                supabase.table("annonces").insert(
+                    nouvelle_annonce
+                ).execute()
 
-    else:
-        st.warning("Veuillez remplir le titre, la description et la ville.")
+                st.success("Votre annonce a été publiée avec succès !")
+                st.rerun()
+
+            except Exception as e:
+                st.error(f"Erreur lors de la publication : {e}")
+
+        else:
+            st.warning(
+                "Veuillez remplir le titre, la description et la ville."
+            )
+
     
          # AFFICHAGE DES DERNIÈRES ANNONCES
 
