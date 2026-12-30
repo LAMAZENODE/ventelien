@@ -3,7 +3,7 @@ from supabase import create_client
  
 supabase = create_client(  
     st.secrets["SUPABASE_URL"],
-    st.secrets["SUPABASE_KEY"]
+    st.secrets["SUPABASE_KEY"] 
 )     
 import json      
 import os     
@@ -184,6 +184,8 @@ if mode == "🛍️ Je souhaite vendre":
             st.warning(
                 "Veuillez remplir le titre, la description et la ville."
             )
+         if "annonce_selectionnee" not in st.session_state:
+             st.session_state["annonce_selectionnee"] = None
 
     
          # AFFICHAGE DES DERNIÈRES ANNONCES
