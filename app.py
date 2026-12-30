@@ -6,7 +6,7 @@ supabase = create_client(
     st.secrets["SUPABASE_KEY"]
 )    
 import json      
-import os   
+import os    
 import uuid 
 # ===================================== 
 # GESTION DES ANNONCES 
@@ -215,117 +215,92 @@ try:
             ).lower()
         ]
     if annonces:
-        for annonce in annonces:
+        
+    for annonce in annonces:
 
-            col1, col2 = st.columns([1, 2])
+        col1, col2 = st.columns([1, 2])
 
-           
-            with col1:
-                photo = annonce.get("photo_url")
+        with col1:
+            photo = annonce.get("photo_url")
 
-                if photo:
-                    st.image(
-                        photo,
-                        use_container_width=True
-                    )
+            if photo:
+                st.image(photo, use_container_width=True)
+            else:
+                titre = annonce.get("titre", "").lower()
+
+                if "vélo" in titre or "velo" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600"
+                elif "voiture" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"
+                elif "téléphone" in titre or "telephone" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
+                elif "ordinateur" in titre or "pc" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
+                elif "jupe" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600"
+                elif "robe" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
+                elif "chaussure" in titre or "basket" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+                elif "sac" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
+                elif "pantalon" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
+                elif "télévision" in titre or "television" in titre or "tv" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"
+                elif "réfrigérateur" in titre or "refrigerateur" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600"
+                elif "machine à laver" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600"
+                elif "jouet" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600"
+                elif "sport" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"
+                elif "meuble" in titre or "canapé" in titre:
+                    image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
                 else:
-                    titre = annonce.get("titre", "").lower()
+                    image_defaut = "https://placehold.co/600x400?text=Photo+non+disponible"
 
-                    if "vélo" in titre or "velo" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600"
+                st.image(image_defaut, use_container_width=True)
 
-                    elif "voiture" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"
+        with col2:
+            st.markdown(f"### {annonce['titre']}")
+            st.write(annonce.get("description", ""))
+            st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
+            st.write(f"📍 Ville : {annonce.get('ville', '')}")
 
-                    elif "téléphone" in titre or "telephone" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
+            if st.button("👁️ Voir l'annonce", key=f"voir_{annonce['id']}"):
+                st.session_state["annonce_selectionnee"] = annonce["id"]
+                st.rerun()
 
-                    elif "ordinateur" in titre or "pc" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
+        st.divider()
 
-                    elif "jupe" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600"
+    # Fiche détaillée affichée une seule fois, après toutes les annonces
+    if st.session_state.get("annonce_selectionnee"):
 
-                    elif "robe" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
+        resultat_detail = supabase.table("annonces") \
+            .select("*") \
+            .eq("id", st.session_state["annonce_selectionnee"]) \
+            .execute()
 
-                    elif "chaussure" in titre or "basket" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+        if resultat_detail.data:
+            annonce_detail = resultat_detail.data[0]
 
-                    elif "sac" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
+            st.subheader("📦 Détails de l'annonce")
+            st.markdown(f"### {annonce_detail.get('titre', '')}")
+            st.write(annonce_detail.get("description", ""))
+            st.write(f"💶 Prix : {annonce_detail.get('prix', 0)} €")
+            st.write(f"📍 Ville : {annonce_detail.get('ville', '')}")
 
-                    elif "pantalon" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
+        if st.button("✖️ Fermer la fiche", key="fermer_fiche"):
+            del st.session_state["annonce_selectionnee"]
+            st.rerun()
 
-                    elif "télévision" in titre or "television" in titre or "tv" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"
-
-                    elif "réfrigérateur" in titre or "refrigerateur" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600"
-
-                    elif "machine à laver" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600"
-
-                    elif "jouet" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600"
-
-                    elif "sport" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"
-
-                    elif "meuble" in titre or "canapé" in titre:
-                        image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
-
-                    else:
-                        image_defaut = "https://placehold.co/600x400?text=Photo+non+disponible"
-
-                    st.image(
-                        image_defaut,
-                        use_container_width=True
-                    )
-
-
-         
-            with col2:
-                st.markdown(f"### {annonce['titre']}")
-                st.write(annonce.get("description", ""))
-                st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
-                st.write(f"📍 Ville : {annonce.get('ville', '')}")
-
-                if st.button(
-                    "👁️ Voir l'annonce",
-                    key=f"voir_{annonce['id']}"
-                ):
-                    st.session_state["annonce_selectionnee"] = annonce["id"]
-
-            st.divider()
-         
-            if st.session_state.get("annonce_selectionnee"):
-
-                resultat_detail = supabase.table("annonces") \
-                    .select("*") \
-                    .eq("id", st.session_state["annonce_selectionnee"]) \
-                    .execute()
-
-                if resultat_detail.data:
-                    annonce_detail = resultat_detail.data[0]
-
-                    st.subheader("📦 Détails de l'annonce")
-                    st.markdown(f"### {annonce_detail.get('titre', '')}")
-                    st.write(annonce_detail.get("description", ""))
-                    st.write(f"💶 Prix : {annonce_detail.get('prix', 0)} €")
-                    st.write(f"📍 Ville : {annonce_detail.get('ville', '')}")
-
-                if st.button("✖️ Fermer la fiche"):
-                    del st.session_state["annonce_selectionnee"]
-                    st.rerun()
-
-
+else:
+    if recherche:
+        st.warning(f"Aucun produit trouvé pour : {recherche}")
     else:
-        if recherche:
-            st.warning(f"Aucun produit trouvé pour : {recherche}")
-        else:
-            st.info("Aucune annonce disponible pour le moment.")
+        st.info("Aucune annonce disponible pour le moment.")
 
 except Exception as e:
     st.error(f"Erreur de chargement des annonces : {e}")
