@@ -127,7 +127,7 @@ if mode == "🛍️ Je souhaite vendre":
 
         publier = st.form_submit_button("Publier mon annonce")
 
-if publier:
+ if publier:
     if titre and description and ville:
 
         try:
