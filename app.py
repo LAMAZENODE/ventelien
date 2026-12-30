@@ -224,8 +224,8 @@ try:
             with col1:
                  photo = annonce.get("photo_url")
 
-                if photo:
-                   st.image(photo, use_container_width=True)
+                 if photo:
+                     st.image(photo, use_container_width=True)
                 else:
                     titre = annonce.get("titre", "").lower()
 
