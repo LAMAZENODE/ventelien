@@ -6,7 +6,7 @@ supabase = create_client(
     st.secrets["SUPABASE_KEY"]
 )
 import json 
-import os 
+import os  
 import uuid 
 # ===================================== 
 # GESTION DES ANNONCES
@@ -173,25 +173,42 @@ st.divider()
 
 st.subheader("🛍️ Dernières annonces")
 
-annonces = charger_annonces()
+# AFFICHAGE DES DERNIÈRES ANNONCES
 
-if annonces:
-    for annonce in reversed(annonces):
+st.divider()
 
-        col1, col2 = st.columns([1, 2])
+st.subheader("🛍️ Dernières annonces")
 
-        with col1:
-            if annonce.get("photo"):
-                image_bytes = bytes.fromhex(annonce["photo"])
-                st.image(image_bytes, use_container_width=True)
+try:
+    resultat = supabase.table("annonces") \
+        .select("*") \
+        .order("created_at", desc=True) \
+        .execute()
 
-        with col2:
-            st.markdown(f"### {annonce['titre']}")
-            st.write(annonce["description"])
-            st.write(f"💶 Prix : {annonce['prix']} €")
-            st.write(f"📍 Ville : {annonce['ville']}")
+    annonces = resultat.data
 
-        st.divider()
+    if annonces:
+        for annonce in annonces:
 
-else:
-    st.info("Aucune annonce trouvée.")
+            col1, col2 = st.columns([1, 2])
+
+            with col1:
+                if annonce.get("photo_url"):
+                    st.image(
+                        annonce["photo_url"],
+                        use_container_width=True
+                    )
+
+            with col2:
+                st.markdown(f"### {annonce['titre']}")
+                st.write(annonce.get("description", ""))
+                st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
+                st.write(f"📍 Ville : {annonce.get('ville', '')}")
+
+            st.divider()
+
+    else:
+        st.info("Aucune annonce trouvée.")
+
+except Exception as e:
+    st.error(f"Erreur de chargement des annonces : {e}")
