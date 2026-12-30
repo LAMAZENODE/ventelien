@@ -14,7 +14,7 @@ import uuid
  
 FICHIER_ANNONCES = "annonces.json" 
  
-def charger_annonces():
+def charger_annonces(): 
 
     if os.path.exists(FICHIER_ANNONCES): 
 
@@ -285,18 +285,26 @@ try:
                     )
 
 
+         
             with col2:
                 st.markdown(f"### {annonce['titre']}")
                 st.write(annonce.get("description", ""))
                 st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
                 st.write(f"📍 Ville : {annonce.get('ville', '')}")
-              
+
+                if st.button(
+                    "👁️ Voir l'annonce",
+                    key=f"voir_{annonce['id']}"
+                ):
+                    st.session_state["annonce_selectionnee"] = annonce["id"]
 
             st.divider()
+
     else:
-     if recherche:
-        st.warning(f"Aucun produit trouvé pour : {recherche}")
-     else:
-        st.info("Aucune annonce disponible pour le moment.") 
+        if recherche:
+            st.warning(f"Aucun produit trouvé pour : {recherche}")
+        else:
+            st.info("Aucune annonce disponible pour le moment.")
+
 except Exception as e:
     st.error(f"Erreur de chargement des annonces : {e}")
