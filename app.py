@@ -4,7 +4,7 @@ from supabase import create_client
 supabase = create_client( 
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
-)
+) 
 import json 
 import os   
 import uuid 
@@ -198,10 +198,37 @@ try:
 
             col1, col2 = st.columns([1, 2])
 
-            with col1:
-                if annonce.get("photo_url"):
+                        with col1:
+                photo = annonce.get("photo_url")
+
+                if photo:
                     st.image(
-                        annonce["photo_url"],
+                        photo,
+                        use_container_width=True
+                    )
+                else:
+                    titre = annonce.get("titre", "").lower()
+
+                    if "vélo" in titre or "velo" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600"
+
+                    elif "voiture" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"
+
+                    elif "téléphone" in titre or "telephone" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
+
+                    elif "ordinateur" in titre or "pc" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
+
+                    elif "meuble" in titre or "canapé" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
+
+                    else:
+                        image_defaut = "https://placehold.co/600x400?text=Photo+non+disponible"
+
+                    st.image(
+                        image_defaut,
                         use_container_width=True
                     )
 
