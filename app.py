@@ -301,7 +301,7 @@ try:
             st.warning(f"Aucun produit trouvé pour : {recherche}")
 
         elif recherche:
-    st.warning(f"Aucun produit trouvé pour : {recherche}")
+            st.warning(f"Aucun produit trouvé pour : {recherche}")
 
    else:
     st.info("Aucune annonce disponible pour le moment.")
