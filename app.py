@@ -4,7 +4,7 @@ from supabase import create_client
 supabase = create_client( 
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
-) 
+)  
 import json   
 import os   
 import uuid 
@@ -198,6 +198,7 @@ try:
 
             col1, col2 = st.columns([1, 2])
 
+           
             with col1:
                 photo = annonce.get("photo_url")
 
@@ -220,14 +221,36 @@ try:
 
                     elif "ordinateur" in titre or "pc" in titre:
                         image_defaut = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
+
                     elif "jupe" in titre:
-                       image_defaut = "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600"
+                        image_defaut = "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600"
 
                     elif "robe" in titre:
-                      image_defaut = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
+                        image_defaut = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
 
-                    elif "vêtement" in titre or "vetement" in titre:
-                       image_defaut = "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" 
+                    elif "chaussure" in titre or "basket" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+
+                    elif "sac" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
+
+                    elif "pantalon" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
+
+                    elif "télévision" in titre or "television" in titre or "tv" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"
+
+                    elif "réfrigérateur" in titre or "refrigerateur" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600"
+
+                    elif "machine à laver" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600"
+
+                    elif "jouet" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600"
+
+                    elif "sport" in titre:
+                        image_defaut = "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"
 
                     elif "meuble" in titre or "canapé" in titre:
                         image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
@@ -239,6 +262,7 @@ try:
                         image_defaut,
                         use_container_width=True
                     )
+
 
             with col2:
                 st.markdown(f"### {annonce['titre']}")
