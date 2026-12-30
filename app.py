@@ -217,15 +217,11 @@ try:
              + (annonce.get("ville") or "")
             ).lower()
         ]
-  
-    
-     if annonces:
-
-         for annonce in annonces:
+    if annonces:
+        for annonce in annonces:
 
           col1, col2 = st.columns([1, 2])
-
-        with col1:
+            with col1:
             photo = annonce.get("photo_url")
 
             if photo:
@@ -268,7 +264,7 @@ try:
 
                 st.image(image_defaut, use_container_width=True)
 
-        with col2:
+            with col2:
             st.markdown(f"### {annonce['titre']}")
             st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
             st.write(f"📍 Ville : {annonce.get('ville', '')}")
