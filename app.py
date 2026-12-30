@@ -1,4 +1,10 @@
 import streamlit as st
+from supabase import create_client
+
+supabase = create_client(
+    st.secrets["SUPABASE_URL"],
+    st.secrets["SUPABASE_KEY"]
+)
 import json 
 import os 
 import uuid 
@@ -7,7 +13,7 @@ import uuid
 # =====================================
  
 FICHIER_ANNONCES = "annonces.json" 
-
+ 
 def charger_annonces():
 
     if os.path.exists(FICHIER_ANNONCES): 
