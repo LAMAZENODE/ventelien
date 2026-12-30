@@ -216,7 +216,7 @@ try:
         ]
     if annonces:
         
-    for annonce in annonces:
+        for annonce in annonces:
 
         col1, col2 = st.columns([1, 2])
 
