@@ -299,8 +299,8 @@ try:
     if not annonces and not recherche:
           st.info("Aucune annonce disponible pour le moment.")
 
-   elif not annonces and recherche:
-        st.warning(f"Aucun produit trouvé pour : {recherche}") 
+    elif not annonces and recherche:
+         st.warning(f"Aucun produit trouvé pour : {recherche}") 
            
 
         elif recherche:
