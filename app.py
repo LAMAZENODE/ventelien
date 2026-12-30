@@ -5,7 +5,7 @@ supabase = create_client(
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
 ) 
-import json  
+import json   
 import os   
 import uuid 
 # ===================================== 
@@ -223,10 +223,10 @@ try:
                     elif "jupe" in titre:
                        image_defaut = "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600"
 
-                   elif "robe" in titre:
+                    elif "robe" in titre:
                       image_defaut = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
 
-                   elif "vêtement" in titre or "vetement" in titre:
+                    elif "vêtement" in titre or "vetement" in titre:
                        image_defaut = "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" 
 
                    elif "meuble" in titre or "canapé" in titre:
