@@ -296,13 +296,12 @@ try:
         if st.button("✖️ Fermer la fiche", key="fermer_fiche"):
             st.session_state["annonce_selectionnee"] = None
             st.rerun()
-
-       if not annonces and not recherche:
+    if not annonces and not recherche:
           st.info("Aucune annonce disponible pour le moment.")
 
- elif not annonces and recherche:
-    st.warning(f"Aucun produit trouvé pour : {recherche}") 
-            st.warning(f"Aucun produit trouvé pour : {recherche}")
+   elif not annonces and recherche:
+        st.warning(f"Aucun produit trouvé pour : {recherche}") 
+           
 
         elif recherche:
             st.warning(f"Aucun produit trouvé pour : {recherche}")
