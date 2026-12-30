@@ -219,7 +219,7 @@ try:
         ]
   
     
-       if annonces:
+     if annonces:
 
          for annonce in annonces:
 
