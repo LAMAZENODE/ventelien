@@ -125,7 +125,7 @@ if mode == "🛍️ Je souhaite vendre":
             type=["jpg", "jpeg", "png"]
         )
 
-       publier = st.form_submit_button("Publier mon annonce")
+        publier = st.form_submit_button("Publier mon annonce")
 
 if publier:
     if titre and description and ville:
