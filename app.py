@@ -300,6 +300,5 @@ try:
             st.warning(f"Aucun produit trouvé pour : {recherche}")
         else:
             st.info("Aucune annonce disponible pour le moment.")
-
-   except Exception as e:
-       st.error(f"Erreur de chargement des annonces : {e}")
+except Exception as e:
+    st.error(f"Erreur de chargement des annonces : {e}")
