@@ -295,7 +295,6 @@ try:
         if st.button("✖️ Fermer la fiche", key="fermer_fiche"):
             del st.session_state["annonce_selectionnee"]
             st.rerun()
-
 else:
     if recherche:
         st.warning(f"Aucun produit trouvé pour : {recherche}")
