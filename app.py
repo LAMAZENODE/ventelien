@@ -8,7 +8,7 @@ supabase = create_client(
 import json      
 import os     
 import uuid 
-# ===================================== 
+# =====================================  
 # GESTION DES ANNONCES 
 # ===================================== 
  
@@ -218,14 +218,15 @@ try:
             ).lower()
         ]
   
-    if annonces:
+    
+if annonces:
 
-        for annonce in annonces:
+    for annonce in annonces:
 
-            col1, col2 = st.columns([1, 2])
+        col1, col2 = st.columns([1, 2])
 
-            with col1:
-                photo = annonce.get("photo_url")
+        with col1:
+            photo = annonce.get("photo_url")
 
             if photo:
                 st.image(photo, use_container_width=True)
@@ -277,12 +278,9 @@ try:
                 st.rerun()
 
         st.divider()
- 
-    # Fiche détaillée affichée une seule fois, après toutes les annonces
-    if (
-    "annonce_selectionnee" in st.session_state
-    and st.session_state["annonce_selectionnee"] is not None
-     ):
+
+    # Détails uniquement après un clic
+    if st.session_state.get("annonce_selectionnee") is not None:
 
         resultat_detail = supabase.table("annonces") \
             .select("*") \
@@ -299,12 +297,18 @@ try:
             st.write(f"📍 Ville : {annonce_detail.get('ville', '')}")
 
         if st.button("✖️ Fermer la fiche", key="fermer_fiche"):
-            del st.session_state["annonce_selectionnee"]
+            st.session_state["annonce_selectionnee"] = None
             st.rerun()
-    else:  
-        if recherche:
+
+    else:
+        if recherche and not annonces:
             st.warning(f"Aucun produit trouvé pour : {recherche}")
-        else:
-            st.info("Aucune annonce disponible pour le moment.")
+
+elif recherche:
+    st.warning(f"Aucun produit trouvé pour : {recherche}")
+
+else:
+    st.info("Aucune annonce disponible pour le moment.")
+
 except Exception as e:
     st.error(f"Erreur de chargement des annonces : {e}")
