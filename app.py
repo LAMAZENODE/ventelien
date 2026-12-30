@@ -276,7 +276,7 @@ try:
                     elif "meuble" in titre or "canapé" in titre:
                         image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
 
-                    else:
+                  else:
                         image_defaut = "https://placehold.co/600x400?text=Photo+non+disponible"
 
                     st.image(
