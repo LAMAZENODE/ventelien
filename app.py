@@ -297,8 +297,8 @@ try:
             st.session_state["annonce_selectionnee"] = None
             st.rerun()
 
-  if not annonces and not recherche:
-    st.info("Aucune annonce disponible pour le moment.")
+       if not annonces and not recherche:
+          st.info("Aucune annonce disponible pour le moment.")
 
  elif not annonces and recherche:
     st.warning(f"Aucun produit trouvé pour : {recherche}") 
