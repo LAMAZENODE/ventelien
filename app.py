@@ -300,10 +300,10 @@ try:
         if recherche and not annonces:
             st.warning(f"Aucun produit trouvé pour : {recherche}")
 
-elif recherche:
+   elif recherche:
     st.warning(f"Aucun produit trouvé pour : {recherche}")
 
-else:
+   else:
     st.info("Aucune annonce disponible pour le moment.")
 
 except Exception as e:
