@@ -219,11 +219,11 @@ try:
         ]
   
     
-  if annonces:
+       if annonces:
 
-    for annonce in annonces:
+         for annonce in annonces:
 
-        col1, col2 = st.columns([1, 2])
+          col1, col2 = st.columns([1, 2])
 
         with col1:
             photo = annonce.get("photo_url")
