@@ -229,7 +229,7 @@ try:
                     elif "vêtement" in titre or "vetement" in titre:
                        image_defaut = "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" 
 
-                   elif "meuble" in titre or "canapé" in titre:
+                    elif "meuble" in titre or "canapé" in titre:
                         image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
 
                     else:
