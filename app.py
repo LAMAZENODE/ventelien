@@ -9,7 +9,7 @@ import json
 import os   
 import uuid 
 # ===================================== 
-# GESTION DES ANNONCES
+# GESTION DES ANNONCES 
 # =====================================
  
 FICHIER_ANNONCES = "annonces.json" 
@@ -178,9 +178,6 @@ if mode == "🛍️ Je souhaite vendre":
     
          # AFFICHAGE DES DERNIÈRES ANNONCES
 
-st.divider()
-
-st.subheader("🛍️ Dernières annonces")
 
 # AFFICHAGE DES DERNIÈRES ANNONCES
 
