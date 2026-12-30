@@ -5,7 +5,7 @@ supabase = create_client(
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
 )   
-import json    
+import json     
 import os   
 import uuid 
 # ===================================== 
@@ -200,7 +200,16 @@ try:
         .execute()
 
     annonces = resultat.data
-
+   
+    if recherche:
+        annonces = [
+            annonce for annonce in annonces
+            if recherche.lower() in (
+                (annonce.get("titre") or "")
+                + " "
+                + (annonce.get("description") or "")
+            ).lower()
+        ]
     if annonces:
         for annonce in annonces:
 
