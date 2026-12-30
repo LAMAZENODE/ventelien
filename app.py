@@ -14,7 +14,7 @@ import uuid
  
 FICHIER_ANNONCES = "annonces.json" 
  
-def charger_annonces(): 
+def charger_annonces():  
 
     if os.path.exists(FICHIER_ANNONCES): 
 
@@ -214,14 +214,15 @@ try:
              + (annonce.get("ville") or "")
             ).lower()
         ]
-    if annonces:
-        
-        for annonce in annonces:
+  
+if annonces:
 
-            col1, col2 = st.columns([1, 2])
+    for annonce in annonces:
 
-            with col1:
-                photo = annonce.get("photo_url")
+        col1, col2 = st.columns([1, 2])
+
+        with col1:
+            photo = annonce.get("photo_url")
 
             if photo:
                 st.image(photo, use_container_width=True)
@@ -265,7 +266,6 @@ try:
 
         with col2:
             st.markdown(f"### {annonce['titre']}")
-            st.write(annonce.get("description", ""))
             st.write(f"💶 Prix : {annonce.get('prix', 0)} €")
             st.write(f"📍 Ville : {annonce.get('ville', '')}")
 
@@ -274,7 +274,7 @@ try:
                 st.rerun()
 
         st.divider()
-
+ 
     # Fiche détaillée affichée une seule fois, après toutes les annonces
     if st.session_state.get("annonce_selectionnee"):
 
