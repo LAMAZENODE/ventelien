@@ -275,10 +275,10 @@ try:
                 st.rerun()
 
         st.divider()
-         else:
+    else:
              if recherche:
                  st.warning(f"Aucun produit trouvé pour : {recherche}")
-            else:
+             else:
                 st.info("Aucune annonce disponible pour le moment.") 
 
     # Détails uniquement après un clic
