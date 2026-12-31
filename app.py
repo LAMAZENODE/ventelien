@@ -265,7 +265,7 @@ try:
                     image_defaut = "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600"
                   elif "sport" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"
-                  elif "meuble" in titre_annonce or "canapé" intitre_annonce :
+                  elif "meuble" in titre_annonce or "canapé" in titre_annonce :
                     image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
                   else:
                      image_defaut = "https://placehold.co/600x400?text=Photo+non+disponible"
