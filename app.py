@@ -12,7 +12,7 @@ import unicodedata
 # =====================================  
 # GESTION DES ANNONCES 
 # =====================================  
- 
+  
 FICHIER_ANNONCES = "annonces.json" 
  
 def charger_annonces():  
@@ -231,42 +231,41 @@ try:
             col1, col2 = st.columns([1, 2])
             with col1:
                  photo = annonce.get("photo_url")
+                 titre_annonce = (annonce.get("titre") or "").lower()
 
-                 if photo:
-                     st.image(photo, use_container_width=True)
-                     image_defaut = None
-                 else:
-                     titre = annonce.get("titre", "").lower()
+                if photo:
+                   st.image(photo, use_container_width=True)
+                else:
 
-                 if "vélo" in titre or "velo" in titre:
+                 if "vélo" in titre_annonce or "velo" in titre_annonce :
                     image_defaut = "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600"
-                 elif "voiture" in titre:
+                 elif "voiture" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"
-                 elif "téléphone" in titre or "telephone" in titre:
+                 elif "téléphone" in titre_annonce or "telephone" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
-                 elif "ordinateur" in titre or "pc" in titre:
+                 elif "ordinateur" in titre_annonce or "pc" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
-                 elif "jupe" in titre:
+                 elif "jupe" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600"
-                 elif "robe" in titre:
+                 elif "robe" in titre_annonce :
                     image_defaut = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
-                 elif "chaussure" in titre or "basket" in titre:
+                 elif "chaussure" intitre_annonce or "basket" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
-                 elif "sac" in titre:
+                 elif "sac" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
-                 elif "pantalon" in titre:
+                 elif "pantalon" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
-                 elif "télévision" in titre or "television" in titre or "tv" in titre:
+                 elif "télévision" in titre_annonce or "television" intitre_annonce  or "tv" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"
-                 elif "réfrigérateur" in titre or "refrigerateur" in titre:
+                 elif "réfrigérateur" in titre_annonce or "refrigerateur" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600"
-                 elif "machine à laver" in titre:
+                 elif "machine à laver" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600"
-                 elif "jouet" in titre:
+                 elif "jouet" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600"
-                 elif "sport" in titre:
+                 elif "sport" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"
-                 elif "meuble" in titre or "canapé" in titre:
+                 elif "meuble" in titre_annonce or "canapé" intitre_annonce :
                     image_defaut = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
                  else:
                      image_defaut = "https://placehold.co/600x400?text=Photo+non+disponible"
