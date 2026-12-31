@@ -2,13 +2,131 @@ import streamlit as st
 from supabase import create_client 
   
 supabase = create_client(   
-    st.secrets["SUPABASE_URL"], 
+    st.secrets["SUPABASE_URL"],  
     st.secrets["SUPABASE_KEY"] 
 )         
 import json         
 import os     
 import uuid 
 import unicodedata
+
+
+# =====================================
+# ESPACE VENDEUR - CONNEXION
+# =====================================
+
+if "vendeur_id" not in st.session_state:
+    st.session_state["vendeur_id"] = None
+
+if "access_token" not in st.session_state:
+    st.session_state["access_token"] = None
+
+if "refresh_token" not in st.session_state:
+    st.session_state["refresh_token"] = None
+
+# Restaurer la session après chaque rechargement
+if st.session_state["access_token"] and st.session_state["refresh_token"]:
+    try:
+        session = supabase.auth.set_session(
+            st.session_state["access_token"],
+            st.session_state["refresh_token"]
+        )
+        st.session_state["vendeur_id"] = session.user.id
+        st.session_state["access_token"] = session.access_token
+        st.session_state["refresh_token"] = session.refresh_token
+    except Exception:
+        st.session_state["vendeur_id"] = None
+        st.session_state["access_token"] = None
+        st.session_state["refresh_token"] = None
+
+st.subheader("👤 Espace vendeur")
+
+if st.session_state["vendeur_id"] is None:
+
+    choix = st.radio(
+        "Que souhaitez-vous faire ?",
+        ["Créer un compte", "Se connecter"],
+        horizontal=True
+    )
+
+    if choix == "Créer un compte":
+
+        with st.form("inscription_vendeur"):
+            email = st.text_input("Adresse e-mail")
+            mot_de_passe = st.text_input(
+                "Mot de passe",
+                type="password"
+            )
+
+            inscription = st.form_submit_button(
+                "Créer mon compte"
+            )
+
+            if inscription:
+                if email and mot_de_passe:
+                    try:
+                        resultat = supabase.auth.sign_up({
+                            "email": email,
+                            "password": mot_de_passe
+                        })
+
+                        if resultat.session:
+                            st.session_state["vendeur_id"] = resultat.user.id
+                            st.session_state["access_token"] = resultat.session.access_token
+                            st.session_state["refresh_token"] = resultat.session.refresh_token
+                            st.success("Compte créé avec succès !")
+                            st.rerun()
+                        else:
+                            st.success(
+                                "Compte créé ! Vérifiez votre e-mail "
+                                "pour confirmer votre inscription."
+                            )
+
+                    except Exception as e:
+                        st.error(f"Erreur d'inscription : {e}")
+                else:
+                    st.warning("Remplissez les deux champs.")
+
+    else:
+
+        with st.form("connexion_vendeur"):
+            email = st.text_input("Adresse e-mail")
+            mot_de_passe = st.text_input(
+                "Mot de passe",
+                type="password"
+            )
+
+            connexion = st.form_submit_button(
+                "Se connecter"
+            )
+
+            if connexion:
+                try:
+                    resultat = supabase.auth.sign_in_with_password({
+                        "email": email,
+                        "password": mot_de_passe
+                    })
+
+                    st.session_state["vendeur_id"] = resultat.user.id
+                    st.session_state["access_token"] = resultat.session.access_token
+                    st.session_state["refresh_token"] = resultat.session.refresh_token
+
+                    st.success("Connexion réussie !")
+                    st.rerun()
+
+                except Exception as e:
+                    st.error(f"Erreur de connexion : {e}")
+
+else:
+    st.success("Vous êtes connecté à votre espace vendeur.")
+
+    if st.button("Se déconnecter"):
+        supabase.auth.sign_out()
+        st.session_state["vendeur_id"] = None
+        st.session_state["access_token"] = None
+        st.session_state["refresh_token"] = None
+        st.rerun()
+
 # =====================================  
 # GESTION DES ANNONCES 
 # =====================================  
