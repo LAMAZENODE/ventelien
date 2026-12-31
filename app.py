@@ -10,7 +10,7 @@ import os
 import uuid 
 # =====================================  
 # GESTION DES ANNONCES 
-# ===================================== 
+# =====================================  
  
 FICHIER_ANNONCES = "annonces.json" 
  
@@ -275,6 +275,11 @@ try:
                 st.rerun()
 
         st.divider()
+         else:
+             if recherche:
+                 st.warning(f"Aucun produit trouvé pour : {recherche}")
+            else:
+                st.info("Aucune annonce disponible pour le moment.") 
 
     # Détails uniquement après un clic
     if st.session_state.get("annonce_selectionnee") is not None:
@@ -296,12 +301,6 @@ try:
         if st.button("✖️ Fermer la fiche", key="fermer_fiche"):
             st.session_state["annonce_selectionnee"] = None
             st.rerun()
-        if not annonces:
-         if recherche:
-            st.warning(f"Aucun produit trouvé pour : {recherche}")
-        else:
-            st.info("Aucune annonce disponible pour le moment.")
-  
-
+      
 except Exception as e:
     st.error(f"Erreur de chargement des annonces : {e}")
