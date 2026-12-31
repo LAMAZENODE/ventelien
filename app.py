@@ -226,7 +226,7 @@ try:
               + (annonce.get("description") or "")
               + " "
              + (annonce.get("ville") or "")
-            ).lower()
+            .lower()
         ]
     if annonces:
         for annonce in annonces:
