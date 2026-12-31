@@ -150,7 +150,7 @@ if mode == "🛍️ Je souhaite vendre":
        
          st.subheader("🔐 Espace vendeur")
 
-    if st.session_state["vendeur_id"] is None:
+if st.session_state["vendeur_id"] is None:
 
         choix = st.radio(
             "Vous souhaitez :",
