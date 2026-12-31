@@ -8,7 +8,7 @@ from supabase import create_client
   
 supabase = create_client(   
     st.secrets["SUPABASE_URL"],  
-    st.secrets["SUPABASE_KEY"] 
+    st.secrets["SUPABASE_KEY"]  
 )         
 import json         
 import os      
@@ -215,7 +215,7 @@ if st.session_state["vendeur_id"] is None:
 
         if st.button("Se déconnecter"):
 
-        supabase.auth.sign_out()
+         supabase.auth.sign_out()
 
         st.session_state["vendeur_id"] = None
         st.session_state["access_token"] = None
