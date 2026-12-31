@@ -5,7 +5,7 @@ supabase = create_client(
     st.secrets["SUPABASE_URL"], 
     st.secrets["SUPABASE_KEY"] 
 )         
-import json        
+import json         
 import os     
 import uuid 
 import unicodedata
@@ -206,7 +206,7 @@ try:
         .select("*") \
         .order("created_at", desc=True) \
         .execute()
-    annonces = resultat.data if recherche else []
+  annonces = resultat.data or []
    
     if recherche:
         annonces = [
