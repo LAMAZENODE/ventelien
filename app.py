@@ -249,7 +249,7 @@ try:
                     image_defaut = "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600"
                   elif "robe" in titre_annonce :
                     image_defaut = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
-                  elif "chaussure" intitre_annonce or "basket" in titre_annonce:
+                  elif "chaussure" in titre_annonce or "basket" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
                   elif "sac" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
