@@ -1,6 +1,6 @@
 import streamlit as st
 st.set_page_config(
-    page_title="VenteLien",
+    page_title="VenteLien", 
     page_icon="🤝",
     layout="wide" 
 )
@@ -146,8 +146,8 @@ if mode == "🔎 Je cherche un produit":
         )
 
         bouton_recherche = st.form_submit_button("🔍 Rechercher")
-        if mode == "🛍️ Je souhaite vendre":
-         st.write("TEST : vous êtes dans l'espace vendeur") 
+if mode == "🛍️ Je souhaite vendre":
+       
          st.subheader("🔐 Espace vendeur")
 
     if st.session_state["vendeur_id"] is None:
