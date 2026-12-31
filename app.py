@@ -5,7 +5,7 @@ supabase = create_client(
     st.secrets["SUPABASE_URL"], 
     st.secrets["SUPABASE_KEY"] 
 )         
-import json       
+import json        
 import os     
 import uuid 
 import unicodedata
@@ -176,7 +176,8 @@ if mode == "🛍️ Je souhaite vendre":
                     nouvelle_annonce
                 ).execute()
 
-                st.success("Votre annonce a été publiée avec succès !")
+                st.success("Votre annonce a été enregistrée dans Supabase !")
+                st.write("Annonce enregistrée :", nouvelle_annonce["titre"])
                 st.rerun()
 
             except Exception as e:
