@@ -2,7 +2,7 @@ import streamlit as st
 st.set_page_config(
     page_title="VenteLien", 
     page_icon="🤝",
-    layout="wide" 
+    layout="wide"  
 )
 from supabase import create_client 
   
@@ -187,6 +187,8 @@ if st.session_state["vendeur_id"] is None:
                             "email": email,
                             "password": mot_de_passe
                         })
+                        st.success("Connexion Supabase réussie !")
+                        st.write("Identifiant vendeur :", session.user.id)
 
                         st.session_state["vendeur_id"] = session.user.id
                         st.session_state["access_token"] = session.session.access_token
