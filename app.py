@@ -223,9 +223,9 @@ if st.session_state["vendeur_id"] is None:
 
         st.rerun()
 
-       st.subheader("🛍️ Publier une annonce")
+        st.subheader("🛍️ Publier une annonce")
 
-       with st.form("formulaire_annonce"):
+        with st.form("formulaire_annonce"):
 
         titre = st.text_input("Nom du produit ou service")
         description = st.text_area("Description")
