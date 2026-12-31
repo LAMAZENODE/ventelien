@@ -5,7 +5,7 @@ supabase = create_client(
     st.secrets["SUPABASE_URL"], 
     st.secrets["SUPABASE_KEY"] 
 )        
-import json      
+import json       
 import os     
 import uuid 
 # =====================================  
@@ -169,6 +169,7 @@ if mode == "🛍️ Je souhaite vendre":
                             "photos-annonces"
                         ).get_public_url(nom_photo)
                     )
+                 
 
                 supabase.table("annonces").insert(
                     nouvelle_annonce
