@@ -4,7 +4,7 @@ from supabase import create_client
 supabase = create_client(  
     st.secrets["SUPABASE_URL"], 
     st.secrets["SUPABASE_KEY"] 
-)       
+)        
 import json      
 import os     
 import uuid 
@@ -203,8 +203,7 @@ try:
         .select("*") \
         .order("created_at", desc=True) \
         .execute()
-
-    annonces = resultat.data
+    annonces = resultat.data if recherche else []
    
     if recherche:
         annonces = [
@@ -276,11 +275,9 @@ try:
 
         st.divider()
     else:
-             if recherche:
-                 st.warning(f"Aucun produit trouvé pour : {recherche}")
-             else:
-                st.info("Aucune annonce disponible pour le moment.") 
-
+              
+        if recherche:
+            st.warning(f"Aucun produit trouvé pour : {recherche}")
     # Détails uniquement après un clic
     if st.session_state.get("annonce_selectionnee") is not None:
 
