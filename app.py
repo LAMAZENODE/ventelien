@@ -146,9 +146,9 @@ if mode == "🔎 Je cherche un produit":
         )
 
         bouton_recherche = st.form_submit_button("🔍 Rechercher")
-     if mode == "🛍️ Je souhaite vendre":
+        if mode == "🛍️ Je souhaite vendre":
 
-    st.subheader("🔐 Espace vendeur")
+         st.subheader("🔐 Espace vendeur")
 
     if st.session_state["vendeur_id"] is None:
 
