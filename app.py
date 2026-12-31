@@ -227,7 +227,7 @@ if st.session_state["vendeur_id"] is None:
 
         with st.form("formulaire_annonce"):
 
-        titre = st.text_input("Nom du produit ou service")
+          titre = st.text_input("Nom du produit ou service")
         description = st.text_area("Description")
 
         prix = st.number_input(
