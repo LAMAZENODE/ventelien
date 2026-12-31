@@ -206,7 +206,7 @@ try:
         .select("*") \
         .order("created_at", desc=True) \
         .execute()
-  annonces = resultat.data or []
+    annonces = resultat.data or []
    
     if recherche:
         annonces = [
