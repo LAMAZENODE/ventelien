@@ -211,9 +211,9 @@ if st.session_state["vendeur_id"] is None:
 
         st.stop()
 
-       st.success("Vous êtes connecté à votre espace vendeur.")
+        st.success("Vous êtes connecté à votre espace vendeur.")
 
-       if st.button("Se déconnecter"):
+        if st.button("Se déconnecter"):
 
         supabase.auth.sign_out()
 
