@@ -255,7 +255,7 @@ try:
                     image_defaut = "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
                   elif "pantalon" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
-                  elif "télévision" in titre_annonce or "television" intitre_annonce  or "tv" in titre_annonce:
+                  elif "télévision" in titre_annonce or "television" in titre_annonce  or "tv" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"
                   elif "réfrigérateur" in titre_annonce or "refrigerateur" in titre_annonce:
                     image_defaut = "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600"
