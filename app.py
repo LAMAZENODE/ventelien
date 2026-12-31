@@ -8,6 +8,7 @@ supabase = create_client(
 import json       
 import os     
 import uuid 
+import unicodedata
 # =====================================  
 # GESTION DES ANNONCES 
 # =====================================  
