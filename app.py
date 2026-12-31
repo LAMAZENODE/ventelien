@@ -211,9 +211,9 @@ if st.session_state["vendeur_id"] is None:
 
         st.stop()
 
-    st.success("Vous êtes connecté à votre espace vendeur.")
+       st.success("Vous êtes connecté à votre espace vendeur.")
 
-    if st.button("Se déconnecter"):
+       if st.button("Se déconnecter"):
 
         supabase.auth.sign_out()
 
@@ -223,9 +223,9 @@ if st.session_state["vendeur_id"] is None:
 
         st.rerun()
 
-    st.subheader("🛍️ Publier une annonce")
+       st.subheader("🛍️ Publier une annonce")
 
-    with st.form("formulaire_annonce"):
+       with st.form("formulaire_annonce"):
 
         titre = st.text_input("Nom du produit ou service")
         description = st.text_area("Description")
@@ -245,8 +245,8 @@ if st.session_state["vendeur_id"] is None:
 
         publier = st.form_submit_button("Publier mon annonce")
 
-    if publier:
-        if titre and description and ville:
+        if publier:
+           if titre and description and ville:
 
             try:
                 nouvelle_annonce = {
